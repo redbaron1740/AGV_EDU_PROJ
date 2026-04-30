@@ -44,9 +44,9 @@ def main(stdscr):
         elif key == 48:     # ascii code 48 == '0'
             print("Stop moving", end= '\n\r')
             agv.CLR(0,0)
+
+        stdscr.refresh()
           
 
-curses.wrapper(main)
-
 if __name__ == "__main__":
-    main(curses.initscr())
+    curses.wrapper(main)
