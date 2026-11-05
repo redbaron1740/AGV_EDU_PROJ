@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
@@ -7,7 +6,8 @@ STM -> Ubuntu 로 송신되는 $STS 프레임 수신/파싱/로그 (개선된 �
 - dataclass를 사용하여 데이터 구조를 명확하게 정의
 - 복잡한 상태 머신을 제거하고 단순한 파싱 로직으로 변경
 
-$STS,1,95,12,0,532, -15, 420, 120, 34567,123,255\r\n
+|STX| staus| SOC | Line pos | EmgFlag | Lidar dist | Tfs ang | Tfs dist | Speed | odom  | Rf tag1 | Rf tag2 | Mission btn 
+$STS,  1,    95,   12,          0,      532,          -15,      420,       120,   34567,   123,     255,        00\r\n
 
 """
 
@@ -34,6 +34,7 @@ class STSFrame:
     Odometer: int = 0       #  count 값   100,000cnt/rev
     RF_tag1: int = 0        # Mission index
     RF_tag2: int = 0        # 속도 제한 mm/s 
+    Mission_Btn: int = 0    # 임무 버튼 0 ~ 99
 
     # 클래스 메서드로 파싱 로직을 분리하여 코드 구조 개선
     @classmethod
@@ -48,7 +49,7 @@ class STSFrame:
         # "$STS," 와 "\r\n" 부분을 제거하고 ',' 로 분리
         parts = line[5:-2].split(',')       
 
-        # 프로토콜 필드 개수 확인 (9개)
+        # 프로토콜 필드 개수 확인 (12개)
         if len(parts) != len(fields(cls)):
             return None
 
@@ -142,7 +143,7 @@ if __name__ == '__main__':
     try:
         # '/dev/ttyUSB0'는 실제 환경에 맞게 수정 필요
         # 윈도우 예시: 'COM3'
-        agv = Comm(port='/dev/ttyUSB0', baudrate=115200)
+        agv = Comm(port='/dev/ttyMCU', baudrate=115200)
     except Exception as e:
         #print("프로그램을 시작할 수 없습니다. 종료합니다.")
         exit()
@@ -150,13 +151,14 @@ if __name__ == '__main__':
     #print("메인 루프 시작. 1초마다 AGV 데이터를 출력합니다. (Ctrl+C로 종료)")
     try:
         while True:
+            agv.CLR(0,0)
             agv_status = agv.get_latest_data()
-            #print(f"현재 AGV 데이터: {agv_status}")
+            print(f"현재 AGV 데이터: {agv_status}")
             
             # --- 명령 전송 테스트 (필요 시 주석 해제) ---
             #agv.CLR(100, 100) # 양쪽 바퀴 속도 100으로 전진
             
-            time.sleep(.01)
+            time.sleep(.1)
 
     except KeyboardInterrupt:
         print("\n사용자에 의해 프로그램 종료 요청.")

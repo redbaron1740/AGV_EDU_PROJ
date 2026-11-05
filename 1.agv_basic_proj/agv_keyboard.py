@@ -2,13 +2,14 @@ import curses
 from Donkibot_i import Comm
 
 def main(stdscr):
-    port = '/dev/ttyUSB0'
+    port = '/dev/ttyMCU'
     baudrate = 115200
     agv = Comm(port, baudrate)
     #curses initialization
     curses.curs_set(0)   # hide cursor
     stdscr.clear()
     stdscr.addstr(0,0,"Move the robot.(stop 'q')\n\r")
+
     while True:
         key = stdscr.getch()   # Gain a word
         
@@ -18,27 +19,27 @@ def main(stdscr):
       
         elif key == curses.KEY_UP:
             print("Moving Forward", end='\n\r')
-            agv.CLR(-100,-100)
+            agv.CLR(200,200)
 
         elif key == curses.KEY_DOWN:
             print("Moving Backward", end='\n\r')
-            agv.CLR(100,100)
+            agv.CLR(-200,-200)
           
         elif key == curses.KEY_LEFT:
             print("Steering Left", end='\n\r')
-            agv.CLR(50,-100)
+            agv.CLR(-50,200)
 
         elif key == curses.KEY_RIGHT:
             print("Steering Right", end='\n\r')
-            agv.CLR(-100,50)
+            agv.CLR(200,-50)
 
         elif key == ord('r'):  # pivot left
             print("Pivoting Left", end= '\n\r')
-            agv.CLR(0,-100)
+            agv.CLR(0,200)
 
         elif key == ord('t'):  # pivot right
             print("Pivoting Right", end= '\n\r')
-            agv.CLR(-100,0)
+            agv.CLR(200,0)
 
 
         elif key == 48:     # ascii code 48 == '0'
