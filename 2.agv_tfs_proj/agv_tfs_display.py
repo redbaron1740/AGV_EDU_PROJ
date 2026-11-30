@@ -1,6 +1,7 @@
 import os
 import time
 import csv
+import socket
 from datetime import datetime
 from flask import Flask, render_template
 from flask_socketio import SocketIO
@@ -12,7 +13,7 @@ from Donkibot_i import Comm
 eventlet.monkey_patch()
 
 # --- 설정 ---
-PORT = '/dev/ttyS0'  # 실제 시리얼 포트
+PORT = '/dev/ttyMCU'  # 실제 시리얼 포트
 BAUDRATE = 115200
 LOG_DIR = 'logs'
 
@@ -108,7 +109,15 @@ def handle_toggle_logging(data):
             log_file = None
             log_file_writer = None
             print("로깅 중지")
-
+            
+def get_local_ip():
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("192.0.2.1", 80))
+            return s.getsockname()[0]
+    except OSError:
+        return "127.0.0.1"
+    
 def main():
     global agv_comm
     try:
@@ -116,10 +125,12 @@ def main():
         time.sleep(0.5) # 데이터가 안정될 때까지 잠시 대기
         print(f"시리얼 포트 {PORT} 연결 성공")
         
+        local_ip = get_local_ip()
+        
         print("=" * 60)
         print("🚀 AGV 실시간 대시보드 웹 서버 시작")
         print("=" * 60)
-        print(f"📡 로컬 접속: http://127.0.0.1:5000")
+        print(f"📡 로컬 접속: http://{local_ip}:5000")
         print(f"🌐 네트워크 접속: http://0.0.0.0:5000")
         print(f"📂 로그 저장 위치: {os.path.abspath(LOG_DIR)}/")
         print("=" * 60)

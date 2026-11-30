@@ -3,7 +3,7 @@ import curses
 from Donkibot_i import Comm
 
 # 시리얼 포트 설정
-PORT = '/dev/ttyUSB0'  # ttyUSB0
+PORT = '/dev/ttyMCU'  # ttyUSB0
 BAUDRATE = 115200
 
 def draw_menu(stdscr):

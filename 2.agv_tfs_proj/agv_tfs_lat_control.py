@@ -59,9 +59,10 @@ def tfs_control_mode(stdscr, agv):
 
             # 화면 표시 (매번 갱신)
             stdscr.clear()
-            stdscr.addstr(0, 0, "TFS 와이어 제어 모드 (m: 메뉴로 돌아가기)")
+            stdscr.addstr(0, 0, "TFS 와이어 제어 모드")
             stdscr.addstr(2, 0, f"TFS Rotary Angle   : {s.TfsAngle:4d} °")
             stdscr.addstr(5, 0, f"명령: Left Wheel={vl}, Right Wheel={vr}")
+            stdscr.addstr(6, 0, "q: 종료")
             
             if vl == 0 and vr == 0:
                 stdscr.addstr(7, 0, "상태: 정지")
