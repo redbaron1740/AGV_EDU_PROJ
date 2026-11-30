@@ -28,6 +28,17 @@
 python agv_tfs_control.py
 ```
 
+실시간 대시보드는 저장소 루트에서 의존성을 설치한 후 실행합니다.
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 2.agv_tfs_proj/agv_tfs_display.py
+```
+
+AGV 시리얼 장치 `/dev/ttyMCU`가 연결되어 있어야 합니다. 실행 후 브라우저에서
+프로그램이 출력하는 주소의 5000번 포트로 접속하세요. 차트와 Socket.IO 클라이언트는
+CDN에서 불러오므로 브라우저에 인터넷 연결이 필요합니다.
+
 ## 📝 개발 환경
 
 - Python 3.x
