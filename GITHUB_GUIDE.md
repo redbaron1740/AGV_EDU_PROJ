@@ -38,8 +38,8 @@ git --version
 
 ### 2. 사용자 정보 설정 (최초 1회)
 ```bash
-git config --global user.name "당신의이름"
-git config --global user.email "your.email@example.com"
+git config --global user.name "redbaron1740"
+git config --global user.email "redbaron1740@gmail.com"
 ```
 
 ### 3. GitHub 계정 만들기
@@ -65,6 +65,9 @@ git add .
 
 # 또는 특정 파일만 추가
 git add 파일이름.py
+
+# 또는 특정 폴더만 추가
+git add -- 파일폴더명/
 
 # 커밋 (변경사항 저장)
 git commit -m "설명 메시지"
@@ -92,14 +95,18 @@ cd /path/to/your/project
 # 1. 변경된 파일 확인
 git status
 
-# 2. 파일 추가
+# 2. 전체 파일 추가
 git add .
+# 부분 파일 추가
+git add 특정파일명.py
+# 특정 폴더 추가
+git add -- 특정폴더/
 
 # 3. 커밋
 git commit -m "무엇을 변경했는지 설명"
 
 # 4. 푸시
-git push
+git push origin main
 ```
 
 ---
