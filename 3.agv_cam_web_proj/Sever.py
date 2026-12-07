@@ -1,11 +1,11 @@
+# -*- coding: utf-8 -*-
+import threading
+import time
 from flask import Flask, Response, render_template, request, jsonify
 from realsense_cam_lib import RealSenseOverlay
 from realsense_cam_lib import load_camera_config, get_resolution_from_config, get_fps_from_config
 from Donkibot_i import Comm
 from Donkibot_i import detect_serial_port
-import threading
-import time
-import os
 
 app = Flask(__name__)
 

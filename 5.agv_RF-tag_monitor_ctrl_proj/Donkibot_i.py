@@ -10,11 +10,10 @@ STM -> Ubuntu 로 송신되는 $STS 프레임 수신/파싱/로그 (개선된 �
 $STS,  1,    95,   12,          0,      532,          -15,      420,       120,   34567,   123,     255,        00\r\n
 
 """
-
-
 import threading
 import time
 import serial
+import os
 from dataclasses import dataclass, fields
 from typing import Optional
 
@@ -61,6 +60,29 @@ class STSFrame:
         except (ValueError, TypeError) as e:
             print(f"[Parser Error] 데이터 변환 실패: {e}, 원본: {parts}")
             return None
+
+# ============================================
+# 1️⃣ 시리얼 포트 감지 함수
+# ============================================
+def detect_serial_port():
+    """
+    /dev/ttyMCU 또는 /dev/ttyUSB0 포트를 감지하고 반환합니다.
+    둘 다 없으면 None을 반환합니다.
+    """
+    # /dev/ttyMCU 먼저 확인 (높은 우선순위)
+    if os.path.exists('/dev/ttyMCU'):
+        print("[INFO] Serial port detected: /dev/ttyMCU")
+        return '/dev/ttyMCU'
+    
+    # /dev/ttyUSB0 확인
+    elif os.path.exists('/dev/ttyUSB0'):
+        print("[INFO] Serial port detected: /dev/ttyUSB0")
+        return '/dev/ttyUSB0'
+    
+    # 포트를 찾지 못한 경우
+    print("[ERROR] No serial port found (/dev/ttyMCU or /dev/ttyUSB0)")
+    return None
+
 
 class Comm:
     def __init__(self, port='/dev/ttyUSB0', baudrate=115200):
@@ -139,16 +161,22 @@ class Comm:
         """가장 최근에 파싱된 데이터 반환"""
         return self.latest_data
 
-if __name__ == '__main__':
+
+def main():
+    port = detect_serial_port()
+    if port is None:
+        print("No serial port detected. Exiting.")
+        exit()
     try:
-        # '/dev/ttyUSB0'는 실제 환경에 맞게 수정 필요
-        # 윈도우 예시: 'COM3'
-        agv = Comm(port='/dev/ttyMCU', baudrate=115200)
+        agv = Comm(port=port, baudrate=115200)
     except Exception as e:
-        #print("프로그램을 시작할 수 없습니다. 종료합니다.")
+        print(f"Failed to start program: {e}")
         exit()
 
-    #print("메인 루프 시작. 1초마다 AGV 데이터를 출력합니다. (Ctrl+C로 종료)")
+    """
+        메인루프 시작. 1초마다 AGV 데이터를 출력합니다. (Ctrl+C로 종료)
+        MCU에서 수신된 데이터는 50ms 간격으로 들어옵니다.
+    """       
     try:
         while True:
             agv.CLR(0,0)
@@ -164,4 +192,8 @@ if __name__ == '__main__':
         print("\n사용자에 의해 프로그램 종료 요청.")
     finally:
         agv.destroy()
-        print("프로그램이 안전하게 종료되었습니다.")
+        print("프로그램이 안전하게 종료되었습니다.")    
+
+
+if __name__ == '__main__':
+    main()

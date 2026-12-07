@@ -1,10 +1,21 @@
 import curses
 from Donkibot_i import Comm
+from Donkibot_i import detect_serial_port
 
 def main(stdscr):
-    port = '/dev/ttyMCU'
+    port = detect_serial_port()
+
+    if port is None:
+        print("No serial port detected. Exiting.")
+        exit()
+    try:
+        agv = Comm(port=port, baudrate=115200)
+    except Exception as e:
+        print(f"Failed to start program: {e}")
+        exit()
+            
     baudrate = 115200
-    agv = Comm(port, baudrate)
+    # agv = Comm(port, baudrate)  # This line is redundant since agv is already initialized above
     #curses initialization
     curses.curs_set(0)   # hide cursor
     stdscr.clear()

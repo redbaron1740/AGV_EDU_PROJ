@@ -1,10 +1,11 @@
-from flask import Flask, Response, render_template_string
-from realsense_cam_lib import RealSenseOverlay
-from realsense_cam_lib import load_camera_config, get_resolution_from_config, get_fps_from_config
+# -*- coding: utf-8 -*-
 import threading
 import time
 import numpy as np
 import cv2
+from flask import Flask, Response, render_template_string
+from realsense_cam_lib import RealSenseOverlay
+from realsense_cam_lib import load_camera_config, get_resolution_from_config, get_fps_from_config
 
 
 # ============================================
