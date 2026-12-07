@@ -1,4 +1,6 @@
 
+import os
+
 import pyrealsense2 as rs
 import numpy as np
 import cv2
@@ -127,8 +129,11 @@ def list_resolutions():
         
 if __name__== "__main__":
     
-    # subprocess.run(["clear"])  # Example command to list files in the current directory
-    subprocess.run(["cls"], shell=True)  # Clear the terminal before starting the application
+    if os.name == "posix":  # Clear terminal for Unix-like systems
+        subprocess.run(["clear"])  # Example command to list files in the current directory
+    elif os.name == "nt":
+        subprocess.run(["cls"], shell=True)  # Clear the terminal before starting the application
+        
     print("Starting RealSense Overlay Application")
     list_resolutions()
 
@@ -136,10 +141,31 @@ if __name__== "__main__":
     
     if res_choice == 1:
         desired_fps = int(input("Choose desired FPS(6, 30, 60): "))
+        if desired_fps <= 6:
+            desired_fps = 6
+        elif desired_fps <= 30:
+            desired_fps = 30
+        elif desired_fps <= 60:
+            desired_fps = 60
+            
     elif 1 < res_choice and res_choice < 7:
         desired_fps = int(input("Choose desired FPS(6, 15, 30, 60): "))
+        if desired_fps <= 6:
+            desired_fps = 6
+        elif desired_fps <= 15:
+            desired_fps = 15
+        elif desired_fps <= 30:
+            desired_fps = 30
+        elif desired_fps <= 60:
+            desired_fps = 60
     elif res_choice < 9:
         desired_fps = int(input("Choose desired FPS(6, 15,30): "))
+        if desired_fps <= 6:
+            desired_fps = 6
+        elif desired_fps <= 15:
+            desired_fps = 15
+        elif desired_fps <= 30:
+            desired_fps = 30
     else:
         print("Invalid choice, defaulting to FPS 30")
         desired_fps = 30

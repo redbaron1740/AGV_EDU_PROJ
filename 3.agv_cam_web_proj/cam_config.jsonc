@@ -12,7 +12,7 @@
   // res_6: Color 848x480   | Depth 848x480
   // res_7: Color 960x540   | Depth 1280x720
   // res_8: Color 1280x720  | Depth 1280x720
-  "res_choice": 8,
+  "res_choice": 4,
 
   // FPS 설정 (해상도별 지원)
   // res_1: 6, 30, 60
